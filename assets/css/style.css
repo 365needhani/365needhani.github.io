@@ -572,3 +572,122 @@ body { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
 @media (max-width: 999px) { .visit-actions, .page-hero .hero-actions { display: none; } .visit-cta { margin-bottom: 28px; } }
 /* 8. 작은 라벨 정리 */
 .sec .eyebrow, .page-hero .eyebrow { display: none; }
+
+/* ==========================================================
+   휴대폰 전용 홈 (767px 이하, 2026-12-26) — 내용은 src/home-mobile.js
+   PC·태블릿은 .home-pc(기존 홈)가 그대로 나옵니다.
+   ========================================================== */
+.home-pc { display: contents; }
+.home-m { display: none; }
+@media (max-width: 767px) {
+  .home-pc { display: none; }
+  .home-m { display: block; background: var(--white); line-height: 1.65; }
+  .home-m h1, .home-m h2, .home-m h3 { font-weight: 600; text-wrap: wrap; }
+  .home-m h2 { font-size: 32px; }
+  .home-m p, .home-m ul, .home-m dl, .home-m dd { margin: 0; padding: 0; }
+  .home-m ul { list-style: none; }
+  .home-m svg { width: 20px; height: 20px; flex: none; }
+  .hm-sec { padding: 80px 24px; }
+  .hm-mist { background: #EFF4F2; }
+  .home-m .hm-lead { margin-top: 16px; color: #526662; }
+  .hm-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 24px; border-radius: 12px; font-weight: 600; text-decoration: none; transition: background-color .16s ease; }
+  .hm-btn-line { border: 1px solid #DCE5E2; background: var(--white); color: var(--green); }
+  .hm-btn-line:active { background: #EFF4F2; }
+  .hm-btn-yellow { background: var(--yellow); color: #2B2000; }
+  .hm-btn-yellow:active { background: #E9AE0C; }
+
+  .hm-hero { background: #D3E4EC; padding-top: 48px; }
+  .hm-hero-copy { padding: 0 24px; }
+  .hm-loc { display: flex; align-items: center; gap: 4px; font-weight: 500; color: var(--green); }
+  .hm-hero h1 { font-size: 46px; line-height: 1.22; margin-top: 12px; }
+  .hm-hero h1 em { font-style: normal; color: var(--green); }
+  .home-m .hm-who { margin-top: 16px; color: #38514D; }
+  .hm-hero > img { width: 100%; height: auto; margin-top: 40px; }
+  .hm-hero .hm-facts { display: grid; grid-template-columns: 1fr 1fr; background: var(--green); color: var(--white); padding: 24px; }
+  .hm-facts div + div { border-left: 1px solid rgba(255,255,255,.24); padding-left: 24px; }
+  .hm-facts dt { font-size: 15px; color: #C5DDD8; }
+  .hm-facts dd { font-size: 22px; font-weight: 600; line-height: 1.4; }
+
+  .home-m .hm-bubbles { margin-top: 32px; display: grid; gap: 12px; }
+  .home-m .hm-bubbles li { max-width: 86%; background: var(--white); border-radius: 20px 20px 20px 4px; padding: 16px 20px; font-size: 18px; line-height: 1.5; justify-self: start; }
+  .home-m .hm-bubbles li:nth-child(even) { justify-self: end; border-radius: 20px 20px 4px 20px; }
+  .hm-bubbles b { font-weight: 600; color: var(--green); }
+  .home-m .hm-turn { margin-top: 48px; text-align: center; font-size: 20px; font-weight: 500; line-height: 1.5; }
+
+  .hm-promise { background: var(--green); color: var(--white); }
+  .hm-promise > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 38% 50%; }
+  .hm-promise > div { padding: 48px 24px; }
+  .hm-promise h2, .hm-oxy h2, .hm-end h2 { font-size: 38px; }
+  .hm-promise h2 span, .hm-end h2 span { color: var(--yellow); }
+  .home-m .hm-promise p { margin-top: 16px; color: #CFE3DF; font-size: clamp(14px, 4.25vw, 17px); }
+
+  .hm-loop { display: block; margin: 32px -24px 0; }
+  .hm-loop video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+  .hm-full { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 16px; padding: 0 16px; border: 1px solid #DCE5E2; border-radius: 12px; font-size: 15px; font-weight: 600; color: var(--green); text-decoration: none; }
+  .hm-full:active { background: #EFF4F2; }
+  .home-m .hm-quote { margin-top: 24px; font-size: 20px; font-weight: 500; line-height: 1.55; }
+
+  .hm-car { background: #FDF3D7; }
+  .home-m .hm-zero { margin-top: 32px; font-size: 104px; font-weight: 600; line-height: 1; letter-spacing: -.04em; color: var(--green); }
+  .hm-zero small { font-size: 40px; letter-spacing: 0; margin-left: 4px; }
+  .home-m .hm-zero-cap { margin-top: 12px; font-weight: 500; }
+  .home-m .hm-fine { margin-top: 4px; font-size: 15px; color: #5E5A48; }
+  .home-m .hm-ticks { margin: 32px 0; display: grid; gap: 16px; }
+  .hm-ticks li { display: flex; gap: 12px; }
+  .hm-ticks svg { color: var(--green); margin-top: 4px; }
+
+  .hm-oxy { background: #0C1514; color: var(--white); padding-bottom: 80px; }
+  .hm-oxy-pic { position: relative; }
+  .hm-oxy-pic img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 46% 50%; }
+  .hm-oxy-pic::after { content: ""; position: absolute; inset: 0 0 -1px; background: linear-gradient(rgba(12,21,20,0) 45%, #0C1514 96%); }
+  .hm-oxy-in { position: relative; margin-top: -88px; padding: 0 24px; }
+  .home-m .hm-oxy .hm-lead, .hm-oxy dd { color: #B8C6C3; }
+  .home-m .hm-atm { margin-top: 40px; padding-top: 24px; display: flex; align-items: flex-end; gap: 16px; border-top: 1px solid rgba(255,255,255,.18); }
+  .hm-atm b { font-size: 80px; font-weight: 600; line-height: .9; color: var(--yellow); letter-spacing: -.04em; white-space: nowrap; }
+  .hm-atm small { font-size: 28px; letter-spacing: 0; margin-left: 4px; }
+  .hm-atm span { line-height: 1.5; color: #DCE6E4; }
+  .home-m .hm-oxy dl { margin-top: 32px; display: grid; gap: 20px; }
+  .hm-oxy dt { font-weight: 600; }
+  .hm-oxy .hm-btn { margin-top: 32px; border: 1px solid rgba(255,255,255,.32); color: var(--white); }
+
+  .hm-room { padding-inline: 0; }
+  .hm-room h2 { padding: 0 24px; }
+  .home-m .hm-rail { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; padding: 32px 24px 8px; scrollbar-width: none; }
+  .hm-rail::-webkit-scrollbar { display: none; }
+  .hm-rail li { flex: 0 0 82%; scroll-snap-align: start; }
+  .hm-rail img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; }
+  .hm-rail span { display: block; margin-top: 12px; font-weight: 500; }
+
+  .hm-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 32px; }
+  .hm-picks button { min-height: 60px; padding: 8px 12px; border: 1px solid #DCE5E2; border-radius: 12px; background: var(--white); color: var(--ink); font: inherit; font-weight: 500; line-height: 1.35; cursor: pointer; transition: background-color .16s ease, color .16s ease; }
+  .hm-picks button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--white); }
+  .hm-answer { margin-top: 16px; border: 1px solid #DCE5E2; border-radius: 16px; overflow: hidden; }
+  .hm-answer[hidden] { display: none; }
+  .hm-answer img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .hm-answer > div { padding: 20px; }
+  .hm-answer h3 { font-size: 22px; line-height: 1.4; }
+  .home-m .hm-answer p { margin-top: 4px; color: #526662; }
+  .hm-answer a { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 0; font-weight: 600; color: var(--green); text-decoration: none; }
+
+  .hm-faq { margin-top: 24px; }
+  .hm-faq details { border-bottom: 1px solid #D3DEDA; }
+  .hm-faq summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 12px 0; font-size: 18px; font-weight: 500; line-height: 1.45; cursor: pointer; }
+  .hm-faq summary::-webkit-details-marker { display: none; }
+  .hm-faq summary svg { color: var(--green); transition: transform .2s ease; }
+  .hm-faq details[open] summary svg { transform: rotate(180deg); }
+  .home-m .hm-faq p { padding-bottom: 24px; color: #526662; }
+
+  .hm-end { background: var(--green); color: var(--white); }
+  .home-m .hm-end .hm-lead { color: #CFE3DF; }
+  .hm-end .hm-btn { margin-top: 32px; }
+  .home-m .hm-info { margin-top: 40px; }
+  .hm-info div { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.2); }
+  .hm-info dt { color: #BCD7D2; }
+  .hm-info dd { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .hm-info a { color: inherit; text-decoration: none; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .hm-anim .hm-bubbles li { opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .4s ease; }
+  .hm-anim .hm-bubbles li.on { opacity: 1; transform: none; }
+}
+@media (max-width: 350px) { .hm-hero h1 { font-size: 38px; } .home-m h2, .hm-promise h2, .hm-oxy h2, .hm-end h2 { font-size: 29px; } }

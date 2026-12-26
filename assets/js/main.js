@@ -46,7 +46,7 @@
 /* 홈 안내 팝업: "오늘 하루 보지 않기"를 누르면 오늘 자정까지 다시 띄우지 않습니다 */
 (function () {
   var pop = document.getElementById('promo-popup');
-  if (!pop) return;
+  if (!pop || window.matchMedia('(max-width: 767px)').matches) return; // 휴대폰 홈은 본문에서 같은 내용을 다룹니다
   var KEY = 'promo-popup-hide-until';
   function hiddenUntil() { try { return parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) { return 0; } }
   if (Date.now() < hiddenUntil()) return;

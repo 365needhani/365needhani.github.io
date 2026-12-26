@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=89be14d1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"365필요한의원","slogan":"내 몸에 필요한 치료","url":"https://365needhani.com","telephone":"02-2135-5875","logo":"https://365needhani.com/assets/img/logo.png","address":{"@type":"PostalAddress","streetAddress":"서울 중랑구 망우로 198 2층","addressCountry":"KR"},"medicalSpecialty":"Korean medicine","image":"https://365needhani.com/assets/img/og-image.jpg","geo":{"@type":"GeoCoordinates","latitude":37.593312,"longitude":127.074859},"hasMap":"https://naver.me/FLyvfNd8","sameAs":["https://blog.naver.com/365needhani_","https://www.instagram.com/365needhani","https://place.map.kakao.com/322620549","https://www.google.com/maps?cid=10582368899588659663"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday"],"opens":"09:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"15:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/PublicHolidays"],"opens":"09:00","closes":"15:00"}],"availableService":[{"@type":"MedicalTherapy","name":"교통사고진료"},{"@type":"MedicalTherapy","name":"체형교정추나"},{"@type":"MedicalTherapy","name":"체외충격파치료"},{"@type":"MedicalTherapy","name":"고압산소치료"},{"@type":"MedicalTherapy","name":"통증클리닉"},{"@type":"MedicalTherapy","name":"필요한 다이어트"},{"@type":"MedicalTherapy","name":"필요한 맞춤한약"},{"@type":"MedicalTherapy","name":"여성 클리닉"}]}</script>
 </head>
 <body>
@@ -54,6 +54,46 @@
     </nav>
   </div>
 </header>
+
+<aside class="side" aria-label="안내">
+  <a class="side-logo" href="index.html"><img src="assets/img/logo-light-bg.png" alt="365필요한의원" width="1108" height="168"></a>
+  <nav class="side-nav" aria-label="주 메뉴"><ul>
+    <li><a href="index.html#treatments">증상으로 찾기</a><ul><li><a href="treatment-traffic-accident.html" aria-current="page">교통사고진료</a></li><li><a href="treatment-chuna.html">체형교정추나</a></li><li><a href="treatment-eswt.html">체외충격파치료</a></li><li><a href="treatment-hbot.html">고압산소치료</a></li><li><a href="treatment-pain.html">통증클리닉</a></li><li><a href="treatment-diet.html">필요한 다이어트</a></li><li><a href="treatment-herbal.html">필요한 맞춤한약</a></li><li><a href="treatment-women.html">여성 클리닉</a></li></ul></li>
+    <li><a href="about.html">한의원 소개</a></li>
+    <li><a href="media.html">방송 출연</a></li>
+    <li><a href="location.html">오시는 길</a></li>
+  </ul></nav>
+  <div class="side-desk">
+    <p class="side-now">평일은 밤 9시까지<br><span>열려 있습니다</span></p>
+    <dl><div><dt>평일</dt><dd>09:00 – 21:00</dd></div><div><dt>토·일·공휴일</dt><dd>09:00 – 15:00</dd></div><div><dt>중랑역 4번 출구</dt><dd>도보 4분</dd></div></dl>
+    <a class="side-btn is-main" href="https://naver.me/GXFbSCK0" target="_blank" rel="noopener" data-track="reserve-side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>네이버 예약</a>
+    <a class="side-btn" href="tel:02-2135-5875" data-track="call-side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>02-2135-5875</a>
+  </div>
+</aside>
+<script>(function openNow() {
+  function kind(d) { // 'fest' 설·추석 연휴 / 'off' 주말·공휴일 / 'day' 평일
+    try {
+      var f = function (x) { return new Intl.DateTimeFormat('en-u-ca-dangi', { month: 'numeric', day: 'numeric', timeZone: 'Asia/Seoul' }).format(x); };
+      var l = f(d);
+      if (/^(1\/1|1\/2|8\/14|8\/15|8\/16)$/.test(l) || f(new Date(d.getTime() + 864e5)) === '1/1') return 'fest';
+      if (l === '4/8') return 'off';
+    } catch (e) {}
+    var s = new Date(d.toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+    var fixed = ['1/1', '3/1', '5/5', '6/6', '8/15', '10/3', '10/9', '12/25'].indexOf((s.getMonth() + 1) + '/' + s.getDate()) >= 0;
+    return fixed || s.getDay() === 0 || s.getDay() === 6 ? 'off' : 'day';
+  }
+  function closing(now) {
+    var s = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Seoul' })), m = s.getHours() * 60 + s.getMinutes();
+    var fest = ['명절 진료시간은', '확인하고 오세요'], k = kind(now);
+    if (k !== 'fest' && m < 540) return ['오늘 아침 9시에', '문을 엽니다'];
+    if (k !== 'fest' && m < (k === 'off' ? 880 : 1240)) return [k === 'off' ? '오늘 오후 3시까지' : '오늘 밤 9시까지', '열려 있습니다'];
+    if (k === 'fest' && m < 880 || kind(new Date(now.getTime() + 864e5)) === 'fest') return fest;
+    return ['내일 아침 9시에', '문을 엽니다'];
+  }
+  window.openNow = closing;
+  var el = document.querySelector('.side-now'), c = closing(new Date());
+  if (el) el.innerHTML = c[0] + '<br><span>' + c[1] + '</span>';
+})();</script>
 <main id="main">
 
 <section class="page-hero">

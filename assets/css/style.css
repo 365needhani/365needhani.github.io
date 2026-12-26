@@ -376,7 +376,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- 오시는 길 ---------- */
 .loc-grid { display: grid; gap: 36px; }
 @media (min-width: 900px) { .loc-grid { grid-template-columns: 1.3fr 1fr; gap: 56px; } }
-.map-ph { aspect-ratio: 4 / 3; }
+.map-kakao { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: #EEF1EF; }
+.map-fallback { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; font-size: .9rem; }
+.map-kakao .root_daum_roughmap { position: relative; width: 100% !important; }
 .hours-card { background: var(--white); border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); padding: 12px 24px 24px; margin-bottom: 24px; }
 
 /* ---------- 비용표 · 문서 ---------- */
@@ -700,12 +702,12 @@ body { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
   .nav-toggle .bars, .nav-toggle .bars::before, .nav-toggle .bars::after { background: var(--green); }
 }
 
-/* 휴대폰 하단 버튼 줄도 흰색 (모든 페이지, 2026-12-26) */
+/* 휴대폰 하단 버튼 줄: 진한 초록 바탕에 둥근 예약 버튼 (모든 페이지, 2026-12-26) */
 @media (max-width: 767px) {
-  .mobile-bar { grid-template-columns: 1fr 1.35fr 1fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--white); border-top: 1px solid #DCE5E2; }
-  .mobile-bar a { min-height: 55px; border-radius: 12px; color: var(--green); white-space: nowrap; }
-  .mobile-bar a:active { background: #EFF4F2; }
-  .mobile-bar a.is-main { background: var(--yellow); color: #2B2000; }
+  .mobile-bar { gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); border-top: 0; }
+  .mobile-bar a { min-height: 55px; border-radius: 12px; white-space: nowrap; }
+  .mobile-bar a:active { background: var(--green-2); }
+  .mobile-bar a.is-main { color: #2B2000; }
   .mobile-bar a.is-main:active { background: #E9AE0C; }
-  body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: calc(71px + env(safe-area-inset-bottom, 0px)); }
 }

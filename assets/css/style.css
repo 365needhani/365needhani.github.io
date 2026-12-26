@@ -691,3 +691,11 @@ body { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
   .hm-anim .hm-bubbles li.on { opacity: 1; transform: none; }
 }
 @media (max-width: 350px) { .hm-hero h1 { font-size: 38px; } .home-m h2, .hm-promise h2, .hm-oxy h2, .hm-end h2 { font-size: 29px; } }
+
+/* 휴대폰 상단 배너는 흰색 (모든 페이지, 2026-12-26). PC·태블릿은 초록 그대로 */
+@media (max-width: 767px) {
+  .site-header { background: var(--white); color: var(--ink); box-shadow: 0 1px 0 #DCE5E2; }
+  .site-header .logo img { content: url("../img/logo-light-bg.png"); }
+  .nav-toggle { color: var(--green); }
+  .nav-toggle .bars, .nav-toggle .bars::before, .nav-toggle .bars::after { background: var(--green); }
+}

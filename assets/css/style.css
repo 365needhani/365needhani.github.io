@@ -699,3 +699,13 @@ body { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
   .nav-toggle { color: var(--green); }
   .nav-toggle .bars, .nav-toggle .bars::before, .nav-toggle .bars::after { background: var(--green); }
 }
+
+/* 휴대폰 하단 버튼 줄도 흰색 (모든 페이지, 2026-12-26) */
+@media (max-width: 767px) {
+  .mobile-bar { grid-template-columns: 1fr 1.35fr 1fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--white); border-top: 1px solid #DCE5E2; }
+  .mobile-bar a { min-height: 55px; border-radius: 12px; color: var(--green); white-space: nowrap; }
+  .mobile-bar a:active { background: #EFF4F2; }
+  .mobile-bar a.is-main { background: var(--yellow); color: #2B2000; }
+  .mobile-bar a.is-main:active { background: #E9AE0C; }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+}

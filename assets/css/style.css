@@ -549,3 +549,26 @@ body { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
 .team-copy > p:not(.eyebrow) { color: var(--muted); font-size: 1.06rem; max-width: 30em; }
 .team-copy .hero-actions { margin-top: 22px; }
 .team-band .info-strip { border-top: 1px solid var(--line); }
+
+/* ── 2026-12-26 UI 다듬기 ── */
+/* 1. 휴대폰: 진료과목 한 줄 가로 스크롤 */
+@media (max-width: 899px) {
+  .hero-full .hero-tags { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .hero-full .hero-tags li { flex: none; }
+}
+/* 2. PC: 사진 밝게, 과목 버튼 숨김 */
+@media (min-width: 900px) {
+  .hero-full .hero-tags { display: none; }
+  .hero-full .hero-bg::after { background: linear-gradient(90deg, rgba(0,0,0,.66) 0%, rgba(0,0,0,.34) 45%, rgba(0,0,0,0) 75%); }
+}
+/* 5. 글자 크기 6단계: 13 · 15 · 17 · 20 · 28 · 35+ */
+.eyebrow, .info-strip, .visit-note { font-size: 13px; }
+.split-caption, .split-card p, .hero-tags a { font-size: 15px; }
+.hero-sub, .visit-sub, .team-copy > p:not(.eyebrow) { font-size: 17px; }
+.split-card h3 { font-size: 20px; }
+/* 6. 진료원칙 압축 */
+@media (max-width: 899px) { .split-inner { padding-block: 40px; } .split-caption { margin-top: 16px; } }
+/* 7. 하단 고정 버튼과 겹치는 본문 버튼 숨김 */
+@media (max-width: 999px) { .visit-actions, .page-hero .hero-actions { display: none; } .visit-cta { margin-bottom: 28px; } }
+/* 8. 작은 라벨 정리 */
+.sec .eyebrow, .page-hero .eyebrow { display: none; }

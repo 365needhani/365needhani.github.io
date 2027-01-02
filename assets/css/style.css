@@ -688,8 +688,9 @@ body { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
   .hm-info a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-  .hm-anim .hm-bubbles li { opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .4s ease; }
-  .hm-anim .hm-bubbles li.on { opacity: 1; transform: none; }
+  .hm-anim .hm-bubbles li { opacity: 0; transform: translate(-20px, 20px) scale(.92); transform-origin: 0 100%; transition: opacity .45s ease, transform .65s cubic-bezier(.22, 1.2, .36, 1); }
+  .hm-anim .hm-bubbles li:nth-child(even) { transform: translate(20px, 20px) scale(.92); transform-origin: 100% 100%; }
+  .hm-anim .hm-bubbles li.on, .hm-anim .hm-bubbles li.on:nth-child(even) { opacity: 1; transform: none; }
 }
 @media (max-width: 350px) { .hm-hero h1 { font-size: 38px; } .home-m h2, .hm-promise h2, .hm-oxy h2, .hm-end h2 { font-size: 29px; } }
 
@@ -842,3 +843,47 @@ body { padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)); }
   .side-desk dl div { padding: 6px 0; }
   .side-btn { min-height: 48px; }
 }
+
+/* ==========================================================
+   홈 모션 (2027-01-02) — 동작은 src/home-motion.js
+   ========================================================== */
+/* 1. 약속 문구 — 한 줄씩 올라온 뒤 형광펜 */
+.mo-line { display: block; overflow: hidden; padding: .06em .14em .1em; margin: -.06em -.14em -.1em; }
+.home-m .hm-promise h2 .mo-line, .home-m .hm-promise h2 .mo-in { color: var(--white); }
+.mo-in { display: inline-block; }
+.mo-mark { position: relative; display: inline-block; isolation: isolate; }
+.hp-wall .mo-mark::before { content: ""; position: absolute; z-index: -1; left: -.08em; right: -.08em; top: 56%; bottom: .04em; background: var(--yellow); border-radius: .08em .2em .1em .16em; transform-origin: 0 50%; }
+.home-m .hm-promise h2 .mo-mark { color: var(--white); padding: 0 .12em; margin-left: -.12em; }
+.hm-promise .mo-mark::after { content: attr(data-text); position: absolute; inset: 0; padding: 0 .12em; background: var(--yellow); color: var(--ink); border-radius: .08em; }
+
+.mo .mo-in { transform: translateY(115%); }
+.mo .mo-mark::before { transform: scaleX(0); }
+.mo .mo-mark::after { clip-path: inset(0 100% 0 0); }
+.mo.play .mo-in { transform: none; transition: transform .8s cubic-bezier(.16, 1, .3, 1) .15s; }
+.mo.play .mo-line + .mo-line .mo-in { transition-delay: .5s; }
+.mo.play .mo-mark::before { transform: none; transition: transform .6s cubic-bezier(.65, 0, .2, 1) 1.25s; }
+.mo.play .mo-mark::after { clip-path: inset(0 0 0 0); transition: clip-path .6s cubic-bezier(.65, 0, .2, 1) 1.25s; }
+
+/* 2. 증상 찾기 — PC: 고른 줄을 따라가는 바탕 + 사진 전환 */
+@media (min-width: 768px) {
+  .mo-find .hp-list { position: relative; isolation: isolate; }
+  .mo-pill { position: absolute; z-index: -1; left: -20px; right: -20px; top: 0; height: 72px; border-radius: 14px; background: var(--green-soft); transition: transform .38s cubic-bezier(.22, 1, .36, 1), height .2s; }
+  .mo-find .hp-list svg { transform: translateX(-10px); transition: transform .3s cubic-bezier(.22, 1, .36, 1), opacity .2s; }
+  .mo-find .hp-list a.is-on svg { transform: none; }
+  .hp-view > .mo-out { display: block; position: absolute; inset: 0 0 auto; z-index: -1; }
+  .hp-view > .mo-out > :not(img) { visibility: hidden; }
+}
+/* 휴대폰: PC와 같은 사진 전환 */
+@media (max-width: 767px) {
+  #m-find > [aria-live] { position: relative; isolation: isolate; }
+  .hm-answer.mo-out { display: block; margin-top: 0; position: absolute; inset: 0 0 auto; z-index: -1; border-color: transparent; }
+  .hm-answer.mo-out > :not(img) { visibility: hidden; }
+}
+
+/* 3. 화면을 내릴 때 — 대상은 motion.js의 REVEAL 목록. 나타나기 전에만 .sr가 붙습니다 */
+.sr { opacity: 0 !important; }
+mo-l { display: block; overflow: hidden; padding: .04em 0 .1em; margin: -.04em 0 -.1em; }
+mo-i { display: inline-block; }
+.hm-oxy-pic { overflow: hidden; }
+.hp-zero, .hm-zero { transform-origin: 0 100%; }
+@media print { .sr { opacity: 1 !important; } }

@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=89be14d1">
+<link rel="stylesheet" href="assets/css/style.css?v=8214f8fc">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MedicalClinic","name":"365필요한의원","slogan":"내 몸에 필요한 치료","url":"https://365needhani.com","telephone":"02-2135-5875","logo":"https://365needhani.com/assets/img/logo.png","address":{"@type":"PostalAddress","streetAddress":"서울 중랑구 망우로 198 2층","addressCountry":"KR"},"medicalSpecialty":"Korean medicine","image":"https://365needhani.com/assets/img/og-image.jpg","geo":{"@type":"GeoCoordinates","latitude":37.593312,"longitude":127.074859},"hasMap":"https://naver.me/FLyvfNd8","sameAs":["https://blog.naver.com/365needhani_","https://www.instagram.com/365needhani","https://place.map.kakao.com/322620549","https://www.google.com/maps?cid=10582368899588659663"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Monday","https://schema.org/Tuesday","https://schema.org/Wednesday","https://schema.org/Thursday","https://schema.org/Friday"],"opens":"09:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/Saturday","https://schema.org/Sunday"],"opens":"09:00","closes":"15:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["https://schema.org/PublicHolidays"],"opens":"09:00","closes":"15:00"}],"availableService":[{"@type":"MedicalTherapy","name":"교통사고진료"},{"@type":"MedicalTherapy","name":"체형교정추나"},{"@type":"MedicalTherapy","name":"체외충격파치료"},{"@type":"MedicalTherapy","name":"고압산소치료"},{"@type":"MedicalTherapy","name":"통증클리닉"},{"@type":"MedicalTherapy","name":"필요한 다이어트"},{"@type":"MedicalTherapy","name":"필요한 맞춤한약"},{"@type":"MedicalTherapy","name":"여성 클리닉"}]}</script>
 </head>
 <body>
@@ -327,6 +327,142 @@
   }
 })();</script>
 </div>
+<script>try { (function client() {
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window) || !Element.prototype.getAnimations;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var all = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  function once(el, ratio, fn) {
+    var io = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { io.disconnect(); fn(); } }, { threshold: ratio });
+    io.observe(el);
+  }
+
+  // ── 1. 약속 문구 ──
+  [$('.hp-wall h1'), $('.hm-promise h2')].forEach(function (h) {
+    var lines = h.innerHTML.split(/<br\s*\/?>/).map(function (x) { return x.replace(/<[^>]+>/g, '').trim(); });
+    h.innerHTML = lines.map(function (x, i) {
+      var last = i === lines.length - 1;
+      return '<span class="mo-line"><span class="mo-in">' + (last ? '<span class="mo-mark" data-text="' + x + '">' + x + '</span>' : x) + '</span></span>';
+    }).join(' ');
+    if (!still) { h.classList.add('mo'); once(h, .6, function () { h.classList.add('play'); }); }
+  });
+
+  // ── 2. 증상 찾기: 사진이 밀려 바뀌고 글자가 올라옴 (PC·휴대폰 공용) ──
+  function swap(views, old, now, down, r) {
+    views.forEach(function (v) { v.classList.remove('mo-out'); v.getAnimations({ subtree: true }).forEach(function (a) { a.cancel(); }); });
+    if (old === now) return;
+    old.classList.add('mo-out');
+    var ease = 'cubic-bezier(.22, 1, .36, 1)';
+    var a = $('img', now).animate([{ clipPath: down ? 'inset(100% 0 0 0 round ' + r + ')' : 'inset(0 0 100% 0 round ' + r + ')' }, { clipPath: 'inset(0 0 0 0 round ' + r + ')' }], { duration: 480, easing: ease });
+    all('h3, p', now).forEach(function (x, n) { x.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: 90 + n * 60, easing: ease, fill: 'backwards' }); });
+    a.onfinish = function () { old.classList.remove('mo-out'); };
+  }
+
+  // ── 2-1. 증상 찾기 (PC) ──
+  var find = $('.hp-find'), list = $('.hp-list'), rows = all('.hp-list a'), views = all('.hp-view > div');
+  var pill = document.createElement('li'), cur = 0;
+  pill.className = 'mo-pill'; pill.setAttribute('aria-hidden', 'true');
+  find.classList.add('mo-find');
+  list.appendChild(pill);
+  function place() { var li = rows[cur].parentNode; pill.style.transform = 'translateY(' + li.offsetTop + 'px)'; pill.style.height = li.offsetHeight + 'px'; }
+  place(); window.addEventListener('resize', place);
+  if (document.fonts) document.fonts.ready.then(place);
+  function pickRow(i) {
+    if (i === cur) return;
+    var old = views[cur], now = views[i], down = i > cur;
+    cur = i; place();
+    if (still) return;
+    swap(views, old, now, down, '16px');
+  }
+  rows.forEach(function (a, i) { a.addEventListener('mouseenter', function () { pickRow(i); }); a.addEventListener('focus', function () { pickRow(i); }); });
+
+  // ── 2-2. 증상 찾기 (휴대폰): PC와 같은 전환 ──
+  var picks = all('.hm-picks button'), cards = all('.hm-answer'), pick = 0;
+  picks.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      if (i === pick) return;
+      var old = cards[pick], down = i > pick;
+      pick = i;
+      if (!still) swap(cards, old, cards[i], down, '0px');
+    });
+  });
+
+  // ── 3. 화면을 내릴 때 나타나는 움직임 ──
+  // [대상, 움직임]. 예약·전화 같은 버튼은 넣지 않습니다(바로 누를 수 있어야 함).
+  var REVEAL = [
+    // PC·태블릿
+    ['.hp-wall p', 'rise'], ['.home-pc h2', 'lines'],
+    ['.hp-list li:not(.mo-pill)', 'left'], ['.mo-pill', 'fade'], ['.hp-view', 'rise'],
+    ['.hp-tv p', 'rise'],
+    ['.hp-worry h3', 'left'], ['.hp-worry p', 'right'],
+    ['.hp-zero-cap, .hp-fine', 'rise'], ['.hp-car li', 'check'],
+    ['.hp-oxy > img', 'wipe'], ['.hp-oxy h2 + p, .hp-atm, .hp-oxy dl > div', 'rise'],
+    ['.hp-faq details', 'rise'], ['.hp-end p, .hp-end dl > div', 'rise'],
+    // 휴대폰
+    ['.hm-loc, .hm-who, .hm-facts > div', 'rise'], ['.hm-hero h1, .home-m h2:not(.mo)', 'lines'], ['.hm-hero > img', 'rise'],
+    ['.hm-turn, .hm-promise p, .home-m .hm-lead, .hm-quote', 'rise'], ['.hm-promise > img', 'wipe'],
+    ['.hm-zero-cap, .hm-fine', 'rise'], ['.hm-ticks li', 'check'],
+    ['.hm-atm, .hm-oxy dl > div', 'rise'], ['.hm-rail', 'rail'],
+    ['.hm-picks button', 'pop'], ['#m-find > [aria-live]', 'rise'],
+    ['.hm-faq details, .hm-info > div', 'rise'],
+  ];
+  var OUT = 'cubic-bezier(.16, 1, .3, 1)';
+  var FROM = { fade: 'none', rise: 'translateY(44px)', left: 'translateX(-44px)', right: 'translateX(44px)', check: 'translateY(28px)', pop: 'translateY(20px) scale(.9)' };
+  var items = [], io = null;
+  function anim(el, from, to, ms, delay, ease) { return el.animate([from, to], { duration: ms, delay: delay, easing: ease || OUT, fill: 'backwards' }); }
+  function reveal(x, delay) {
+    var el = x.el, k = x.kind;
+    el.classList.remove('sr');
+    if (k === 'lines') return all('mo-i', el).forEach(function (l, n) { anim(l, { transform: 'translateY(115%)' }, { transform: 'none' }, 900, delay + n * 110); });
+    if (k === 'wipe') return anim(el, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }, 1100, delay, 'cubic-bezier(.65, 0, .15, 1)');
+    if (k === 'rail') return [].slice.call(el.children, 0, 3).forEach(function (l, n) { anim(l, { opacity: 0, transform: 'translateX(90px)' }, { opacity: 1, transform: 'none' }, 900, delay + n * 110); });
+    anim(el, { opacity: 0, transform: FROM[k] }, { opacity: 1, transform: 'none' }, 800, delay);
+    if (k === 'check') all('svg path, svg polyline', el).forEach(function (p) { var n = p.getTotalLength(); anim(p, { strokeDasharray: n + ' ' + n, strokeDashoffset: n }, { strokeDasharray: n + ' ' + n, strokeDashoffset: 0 }, 500, delay + 350, 'ease-out'); });
+  }
+  function arm() {
+    // 위쪽은 넉넉히 포함해, 빠르게 건너뛴 구역이 빈 채로 남지 않게 합니다
+    io = new IntersectionObserver(function (es) {
+      var n = 0;
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var above = e.boundingClientRect.bottom < 0;
+        reveal(e.target.moItem, above ? 0 : Math.min(n++, 7) * 75);
+      });
+    }, { rootMargin: '100000px 0px -11% 0px' });
+    items.forEach(function (x) { x.el.classList.add('sr'); io.observe(x.el); });
+  }
+  function bottom() { if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) items.forEach(function (x) { if (x.el.classList.contains('sr') && x.el.getClientRects().length) { io.unobserve(x.el); reveal(x, 0); } }); }
+
+  // 스크롤 위치를 그대로 따라가는 움직임
+  function cl(v) { return Math.max(0, Math.min(1, v)); }
+  function soft(v) { return 1 - Math.pow(1 - cl(v), 1.8); }
+  var wall = $('.hp-wall'), wallImg = $('.hp-wall img'), tv = $('.hp-tv video'), loop = $('.hm-loop video'), oxyPic = $('.hm-oxy-pic'), rooms = $('.hp-room ul');
+  function scrub() {
+    var vh = innerHeight, r;
+    function near(el) { if (!el || !el.getClientRects().length) return null; var b = el.getBoundingClientRect(); return b.bottom > -200 && b.top < vh + 200 ? b : null; }
+    if (r = near(wall)) wallImg.style.translate = '0 ' + Math.max(0, -r.top) * .22 + 'px';
+    if (r = near(tv)) { var a = 1 - soft((vh - r.top) / vh); tv.style.clipPath = 'inset(' + a * 16 + '% ' + a * 18 + '% round ' + a * 48 + 'px)'; }
+    if (r = near(loop)) { var b = 1 - soft((vh - r.top) / (vh * .7)); loop.style.clipPath = 'inset(' + b * 14 + '% ' + b * 16 + '% round ' + b * 40 + 'px)'; }
+    if (r = near(oxyPic)) $('img', oxyPic).style.scale = 1.22 - .22 * cl((vh - r.top) / (vh * .9));
+    if (r = near(rooms)) { var c = 1 - soft((vh - r.top) / (vh * .8)); all('li', rooms).forEach(function (l, i) { l.style.translate = c * (90 + i * 70) + 'px 0'; }); }
+    all('.hp-zero, .hm-zero').forEach(function (z) { if ((r = near(z))) z.style.scale = .55 + .45 * soft((vh - r.bottom + r.height * .5) / (vh * .5)); }); // 아래 왼쪽 기준으로 커지므로 bottom은 변하지 않음
+  }
+  if (!still) {
+    REVEAL.forEach(function (x) {
+      all(x[0]).forEach(function (el) {
+        if (x[1] === 'lines') el.innerHTML = el.innerHTML.split(/<br\s*\/?>/).map(function (l) { return '<mo-l><mo-i>' + l + '</mo-i></mo-l>'; }).join(' ');
+        el.moItem = { el: el, kind: x[1] }; items.push(el.moItem);
+      });
+    });
+    arm();
+    wallImg.animate([{ scale: 1.1 }, { scale: 1 }], { duration: 2200, easing: OUT });
+    var wait = false;
+    var tick = function () { if (wait) return; wait = true; requestAnimationFrame(function () { wait = false; scrub(); bottom(); }); };
+    window.addEventListener('scroll', tick, { passive: true });
+    window.addEventListener('resize', tick);
+    scrub();
+  }
+})(); } catch (e) { document.querySelectorAll('.sr').forEach(function (x) { x.classList.remove('sr'); }); }</script>
 
 </main>
 
